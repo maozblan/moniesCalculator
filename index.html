@@ -1,0 +1,61 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <title>Monies Calculator</title>
+    <script>
+      if (!location.pathname.endsWith("/") && !location.pathname.split("/").pop().includes(".")) {
+        location.replace(`${location.pathname}/${location.search}${location.hash}`);
+      }
+    </script>
+    <link rel="stylesheet" href="styles.css">
+    <script src="https://accounts.google.com/gsi/client" async defer></script>
+  </head>
+  <body>
+    <main class="app-shell">
+      <section class="topbar">
+        <div>
+          <p class="eyebrow">Google Sheets dashboard</p>
+          <h1>Monies Calculator</h1>
+        </div>
+        <div class="auth-actions">
+          <button id="connectButton" class="primary" type="button" disabled>Connect Google</button>
+          <button id="disconnectButton" type="button" hidden>Disconnect</button>
+        </div>
+      </section>
+
+      <section id="status" class="status" role="status">Connect your Google account to load spreadsheets.</section>
+
+      <section class="workspace">
+        <aside class="sidebar" aria-labelledby="sheetListTitle">
+          <div class="sidebar-header">
+            <h2 id="sheetListTitle">Spreadsheets</h2>
+            <input id="searchInput" type="search" placeholder="Search" disabled>
+          </div>
+          <div id="spreadsheetList" class="spreadsheet-list empty">
+            No spreadsheets loaded.
+          </div>
+        </aside>
+
+        <section class="sheet-view" aria-labelledby="activeSheetTitle">
+          <div class="sheet-header">
+            <div>
+              <p id="activeSheetMeta" class="eyebrow">No spreadsheet selected</p>
+              <h2 id="activeSheetTitle">Sheet preview</h2>
+            </div>
+            <a id="openSheetLink" href="#" target="_blank" rel="noreferrer" hidden>Open in Google Sheets</a>
+          </div>
+
+          <div id="tabs" class="tabs" aria-label="Sheet tabs"></div>
+          <div id="tableWrap" class="table-wrap empty">
+            Select a spreadsheet to preview its first rows.
+          </div>
+        </section>
+      </section>
+    </main>
+
+    <script src="config.js"></script>
+    <script src="app.js"></script>
+  </body>
+</html>
